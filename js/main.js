@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
-import { INFO, LEVELS } from './data.js?v=20260710-12';
+import { INFO, LEVELS } from './data.js?v=20260710-13';
 import { TOUR } from './tour.js?v=20260710-12';
 import { GREEN } from './common.js';
 import { buildRack } from './scenes/rack.js';
