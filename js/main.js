@@ -14,6 +14,10 @@ import { buildNvswitch } from './scenes/nvswitch.js';
 import { buildHbm } from './scenes/hbm.js';
 import { buildDatacenter } from './scenes/datacenter.js?v=20260710-13';
 
+
+
+
+
 const BUILDERS = {
   datacenter: buildDatacenter,
   rack: buildRack, tray: buildTray, board: buildBoard, chip: buildChip,
