@@ -566,3 +566,72 @@ html[dir="rtl"] .credit-sep { margin: 0 5px; }
   }
 }
 
+
+/* ---------- presentation sizing (desktop only: larger text and panels for projectors) ---------- */
+@media (min-width: 901px) {
+  :root { font-size: 19px; }
+  #header { top: 28px; left: 34px; }
+  #breadcrumb { top: 28px; right: 34px; gap: 10px; padding: 10px 18px; border-radius: 12px; }
+  .crumb { padding: 6px 9px; }
+  .crumb-sep { font-size: 1rem; }
+  #info-panel {
+    top: 120px;
+    right: 34px;
+    width: 440px;
+    max-height: calc(100dvh - 240px);
+    padding: 28px;
+    border-radius: 18px;
+  }
+  #info-tag { font-size: 0.8rem; }
+  #info-name { font-size: 1.6rem; }
+  #info-blurb { font-size: 1rem; }
+  #info-specs { font-size: 0.98rem; }
+  #info-specs td { padding: 9px 2px; }
+  #info-sources { font-size: 0.9rem; }
+  .part-chip { font-size: 0.9rem; padding: 6px 13px; }
+  #info-drill { font-size: 1rem; padding: 14px 0; }
+  #hint { bottom: 24px; padding: 11px 30px; font-size: 0.92rem; }
+  #credit { bottom: 24px; left: 34px; font-size: 0.9rem; }
+  #tour-btn { bottom: 24px; right: 34px; padding: 13px 26px; font-size: 1rem; }
+  #tour-bar {
+    bottom: 24px;
+    width: min(1040px, calc(100vw - 48px));
+    gap: 18px;
+    padding: 18px 56px 18px 24px;
+    border-radius: 20px;
+  }
+  #tour-step { font-size: 0.9rem; }
+  #tour-text { font-size: 1.18rem; line-height: 1.5; }
+  .tour-nav { font-size: 1rem; padding: 12px 22px; }
+  #tour-exit { top: 10px; right: 14px; font-size: 1.6rem; }
+  #tooltip { font-size: 0.95rem; }
+  html[dir="rtl"] #header { left: auto; right: 34px; }
+  html[dir="rtl"] #breadcrumb { right: auto; left: 34px; }
+  html[dir="rtl"] #info-panel { right: auto; left: 34px; }
+  html[dir="rtl"] #credit { left: auto; right: 34px; }
+  html[dir="rtl"] #tour-btn { right: auto; left: 34px; }
+  html[dir="rtl"] #tour-bar { padding: 18px 24px 18px 56px; }
+  html[dir="rtl"] #tour-exit { left: 14px; right: auto; }
+}
+
+/* ---------- info panel scrollbar (matches the green/dark theme) ---------- */
+#info-panel {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(118, 185, 0, 0.45) transparent;
+}
+#info-panel::-webkit-scrollbar { width: 8px; }
+#info-panel::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 10px 0;
+}
+#info-panel::-webkit-scrollbar-thumb {
+  background: rgba(118, 185, 0, 0.45);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+#info-panel::-webkit-scrollbar-thumb:hover {
+  background: rgba(118, 185, 0, 0.75);
+  background-clip: padding-box;
+}
+html[dir="rtl"] #info-panel { direction: rtl; }
