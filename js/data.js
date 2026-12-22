@@ -730,7 +730,7 @@ const INFO_FA = {
     blurb: 'یک سوئیچ اترنت در بالای رک برای مدیریت خارج از باند (Out-of-band). طبق مستندات NVIDIA، دو سوئیچ TOR، کنترل‌گرهای BMC سینی‌های پردازشی، رابط‌های BMC مربوط به BlueField-3 و سینی‌های سوئیچ NVLink را به شبکه مدیریت متصل می‌کنند.',
     specs: [
       ['نقش', 'مدیریت خارج از باند'],
-      ['Connects', 'Compute and switch tray BMCs'],
+      ['اتصال به', 'BMC سینی‌های پردازشی و سوئیچ'],
       ['ارتفاع', '1U'],
       ['در هر رک', '2 TOR switches'],
     ],
@@ -739,8 +739,8 @@ const INFO_FA = {
     tag: 'توان', name: 'شینه توزیع برق ۵۰ ولت DC',
     blurb: 'مجموعه‌ای از شینه‌های مسی با جریان بالا به‌صورت عمودی در قسمت پشتی رک قرار گرفته‌اند. سینی‌های پردازشی، سوئیچ و تأمین توان از طریق اتصالات Blind-mate به آن متصل می‌شوند و به این ترتیب صدها کابل DC مجزا حذف می‌شوند. راهنمای DGX شرکت NVIDIA ولتاژ اسمی ۵۰ تا ۵۱ ولت را برای این خط توزیع مشخص می‌کند.',
     specs: [
-      ['Voltage', 'Nominal 50–51 V DC'],
-      ['Design class', 'شینه برق رک با جریان بالا'],
+      ['ولتاژ', 'اسمی ۵۰ تا ۵۱ ولت DC'],
+      ['رده طراحی', 'شینه برق رک با جریان بالا'],
       ['ظرفیت اعلام‌شده', 'Up to 1,400 A'],
       ['اتصال', 'Rack components mate to busbar'],
     ],
@@ -761,16 +761,16 @@ const INFO_FA = {
     blurb: 'مانیفولدهای عمودی رفت و برگشت، سیال سامانه خنک‌سازی تجهیزات را از طریق اتصالات سریع Blind-mate به تمام سینی‌های پردازشی و سوئیچ توزیع می‌کنند. واحد CDU تأسیسات این حلقه ثانویه را از حلقه اصلی جدا کرده و کنترل می‌کند. دما و نرخ جریان دقیق به طراحی محل نصب بستگی دارد.',
     specs: [
       ['نوع', 'خنک‌سازی مستقیم مایع روی تراشه'],
-      ['Loop', 'Facility CDU ↔ rack manifold'],
+      ['حلقه', 'CDU تأسیسات ↔ مانیفولد رک'],
       ['اتصال', 'Blind-mate quick disconnects'],
-      ['Monitored by', 'Rack and tray leak detection'],
+      ['پایش توسط', 'تشخیص نشتی رک و سینی'],
     ],
   },
   rackFrame: {
     tag: 'ساختار', name: 'محفظه رک مبتنی بر استاندارد OCP ORv3',
     blurb: 'چیدمان ۴۸U با اقتباس از اصول طراحی Open Rack برای تجهیزات متراکم ۱U با استاندارد ۱۹ اینچ EIA ساخته شده است. طبق مستندات NVIDIA، تقویت‌کننده‌های فولادی اضافی، ریل‌های کشویی Blind-mate و یک بخش توسعه‌یافته در عقب برای محافظت از مهار کابل‌ها و اتصالات مانیفولد در این طراحی به کار رفته‌اند. NVIDIA طراحی رک خنک‌شونده با مایع را به پروژه Open Compute ارائه کرده است.',
     specs: [
-      ['Format', '48U, OCP ORv3-derived'],
+      ['فرمت', '48U، مشتق‌شده از OCP ORv3'],
       ['نصب تجهیزات', 'Adapted 19-inch EIA'],
       ['تقویت‌کننده اضافی', 'More than 100 lb of steel'],
       ['نیروی طراحی‌شده برای اتصال', '6,000 lb across components'],
@@ -872,7 +872,7 @@ const INFO_FA = {
     blurb: 'چهار آداپتور تک‌درگاه ConnectX-7 در هر سینی، شبکه مقیاس‌پذیری افقی شرق‌به‌غرب را فراهم می‌کنند؛ برای هر GPU یک نقطه پایانی ۴۰۰ گیگابیت‌برثانیه InfiniBand یا Ethernet وجود دارد. تراشه NIC روی یک برد Mezzanine نصب شده که مستقیماً از طریق کانکتورهای Mirror-Mezz به بالای هر برد Bianca متصل می‌شود و از صفحه خنک‌کننده مشترک استفاده می‌کند. کابل‌های بافته‌شده DensiLink مسیرها را به قفسه‌های OSFP در پنل جلویی منتقل می‌کنند.',
     specs: [
       ['در هر سینی', '4× ConnectX-7'],
-      ['Speed', '400 Gb/s each'],
+      ['سرعت', '۴۰۰ گیگابیت‌برثانیه برای هر کدام'],
       ['شبکه ارتباطی', 'InfiniBand NDR / Ethernet'],
       ['نقش', 'Scale-out (rack-to-rack)'],
       ['خنک‌سازی', 'NIC silicon liquid-cooled'],
@@ -1024,8 +1024,8 @@ const INFO_FA = {
     blurb: 'درز میانی، رابط NV-High Bandwidth Interface یا NV-HBI را نشان می‌دهد که دو دای را با پهنای باند ۱۰ ترابایت‌برثانیه و همدوسی کامل به هم متصل می‌کند. سرعت این رابط به‌اندازه‌ای بالاست که نرم‌افزار و CUDA به‌جای دو چیپلت، یک GPU یکپارچه را مشاهده می‌کنند. این فناوری راهکار Blackwell برای عبور از محدودیت ابعاد رتیکل است.',
     specs: [
       ['پهنای باند', '10 TB/s'],
-      ['Latency', 'نزدیک به ساختار یکپارچه'],
-      ['Result', 'یک GPU از دید نرم‌افزار'],
+      ['تأخیر', 'نزدیک به ساختار یکپارچه'],
+      ['نتیجه', 'یک GPU از دید نرم‌افزار'],
     ],
   },
   hbmStack: {
@@ -1170,7 +1170,7 @@ const INFO_FA = {
     tag: 'اتصال میان‌تراشه‌ای', name: 'اتصالات عبوری از سیلیکون (TSV)',
     blurb: 'ستون‌های عمودی، اتصالات عبوری از سیلیکون یا TSV هستند؛ هزاران هادی مسی که مستقیماً از میان هر دای DRAM عبور می‌کنند. این اتصالات امکان پشته‌سازی را فراهم می‌کنند؛ سیگنال‌ها به‌جای طی کردن چندین سانتی‌متر، تنها چند میکرومتر مسیر می‌پیمایند و انرژی بسیار کمتری نسبت به مسیرهای روی PCB مصرف می‌کنند.',
     specs: [
-      ['Count', 'Thousands per stack'],
+      ['تعداد', 'هزاران عدد در هر پشته'],
       ['کارکرد', 'انتقال عمودی توان و داده'],
       ['مزیت', 'µm-scale paths, minimal energy'],
     ],
@@ -1199,6 +1199,20 @@ if (searchParams.get('lang') == 'fa') {
   console.log(searchParams)
   INFO = INFO_FA
   window.document.body.style.direction = "rtl"
+  document.documentElement.setAttribute("dir", "rtl")
+  document.documentElement.setAttribute("lang", "fa")
+  if (!document.getElementById("font-vazirmatn")) {
+    const preconnect = document.createElement("link")
+    preconnect.rel = "preconnect"
+    preconnect.href = "https://fonts.gstatic.com"
+    preconnect.crossOrigin = ""
+    document.head.appendChild(preconnect)
+    const font = document.createElement("link")
+    font.id = "font-vazirmatn"
+    font.rel = "stylesheet"
+    font.href = "https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap"
+    document.head.appendChild(font)
+  }
 
 }
 

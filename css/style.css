@@ -505,3 +505,64 @@ body.pointer-interactive { cursor: pointer; }
   #info-panel,
   #fade { transition: none; }
 }
+/* ---------- RTL (html[dir="rtl"], set by js/data.js for ?lang=fa) ---------- */
+html[dir="rtl"], html[dir="rtl"] body {
+  font-family: "Vazirmatn", Tahoma, "Segoe UI", system-ui, sans-serif;
+}
+html[dir="rtl"] h1, html[dir="rtl"] h2 { font-weight: 700; }
+html[dir="rtl"] #header { left: auto; right: 26px; }
+html[dir="rtl"] #breadcrumb { right: auto; left: 26px; flex-direction: row-reverse; }
+html[dir="rtl"] .crumb-sep { transform: scaleX(-1); display: inline-block; }
+html[dir="rtl"] #info-panel { right: auto; left: 26px; }
+html[dir="rtl"] #info-panel.hidden { transform: translateX(-24px); }
+html[dir="rtl"] #info-name,
+html[dir="rtl"] #info-blurb,
+html[dir="rtl"] #info-tag { text-align: right; }
+html[dir="rtl"] #info-specs td:first-child { padding-right: 2px; padding-left: 10px; }
+html[dir="rtl"] #info-specs td { text-align: right; }
+html[dir="rtl"] #info-parts,
+html[dir="rtl"] #info-sources { direction: rtl; }
+html[dir="rtl"] #tooltip small,
+html[dir="rtl"] #tooltip { text-align: right; }
+html[dir="rtl"] #tour-bar { flex-direction: row-reverse; padding: 14px 18px 14px 44px; }
+html[dir="rtl"] .tour-body { text-align: right; }
+html[dir="rtl"] #tour-exit { right: auto; left: 12px; }
+html[dir="rtl"] #credit { left: auto; right: 26px; }
+html[dir="rtl"] #tour-btn { right: auto; left: 26px; }
+html[dir="rtl"] #hint { direction: rtl; }
+html[dir="rtl"] .credit-main { flex-direction: row-reverse; }
+html[dir="rtl"] .credit-sep { margin: 0 5px; }
+
+@media (max-width: 900px) {
+  html[dir="rtl"] #header { left: auto; right: max(14px, env(safe-area-inset-right)); }
+  html[dir="rtl"] #breadcrumb {
+    right: max(10px, env(safe-area-inset-right));
+    left: max(10px, env(safe-area-inset-left));
+    flex-direction: row-reverse;
+  }
+  html[dir="rtl"] #info-panel {
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+  }
+  html[dir="rtl"] #info-panel.hidden { transform: translateY(24px); }
+  html[dir="rtl"] #tour-btn {
+    left: max(10px, env(safe-area-inset-left));
+    right: auto;
+  }
+  html[dir="rtl"] #tour-bar { padding: 12px 12px 12px 36px; }
+  html[dir="rtl"] #tour-exit { left: 4px; right: auto; }
+  html[dir="rtl"] #hint {
+    left: auto;
+    right: max(10px, env(safe-area-inset-right));
+  }
+}
+
+@media (max-width: 900px) and (orientation: landscape),
+       (max-width: 900px) and (max-height: 600px) {
+  html[dir="rtl"] #breadcrumb { left: auto; right: max(8px, env(safe-area-inset-right)); }
+  html[dir="rtl"] #info-panel {
+    right: auto;
+    left: max(8px, env(safe-area-inset-left));
+  }
+}
+
