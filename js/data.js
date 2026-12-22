@@ -621,7 +621,7 @@ const INFO_FA = {
       ['NVIDIA DGX SuperPOD architecture', 'https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/dgx-superpod-architecture.html'],
       ['NVIDIA DGX GB200 specifications', 'https://www.nvidia.com/en-us/data-center/dgx-gb200/'],
     ],
-    drill: 'رَک', drillLabel: 'ورود به یک رک ←',
+    drill: 'rack', drillLabel: 'ورود به یک رک ←',
   },
   dcRack: {
     tag: 'سامانه', name: 'رک GB200 NVL72',
@@ -631,7 +631,7 @@ const INFO_FA = {
       ['نقش', 'یک دامنه مقیاس‌پذیری عمودی'],
       ['رک‌های همسان', 'ردیف‌هایی از رک‌های NVL72'],
     ],
-    drill: 'رَک', drillLabel: 'ورود به این رک ←',
+    drill: 'rack', drillLabel: 'ورود به این رک ←',
   },
   cdu: {
     tag: 'خنک‌سازی', name: 'واحد توزیع مایع خنک‌کننده',
