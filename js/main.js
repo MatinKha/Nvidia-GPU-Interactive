@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
 import { INFO, LEVELS } from './data.js?v=20260710-13';
-import { TOUR } from './tour.js?v=20260710-12';
+import { TOUR, TOUR_FA_TEXT } from './tour.js?v=20260710-13';
 import { GREEN } from './common.js';
 import { buildRack } from './scenes/rack.js';
 import { buildTray } from './scenes/tray.js';
@@ -240,10 +240,13 @@ function gotoStop(i) {
   if (i < 0 || i >= TOUR.length) { endTour(); return; }
   tourIdx = i;
   const s = TOUR[i];
-  tourStepEl.textContent = `STOP ${i + 1} OF ${TOUR.length}`;
-  tourTextEl.textContent = s.text;
+  const fa = document.documentElement.lang === 'fa';
+  tourStepEl.textContent = fa ? `مرحله ${i + 1} از ${TOUR.length}` : `STOP ${i + 1} OF ${TOUR.length}`;
+  tourTextEl.textContent = fa ? TOUR_FA_TEXT[i] : s.text;
   tourPrev.disabled = i === 0;
-  tourNext.textContent = i === TOUR.length - 1 ? 'Finish ✓' : 'Next ›';
+  tourNext.textContent = i === TOUR.length - 1
+    ? (fa ? 'پایان ✓' : 'Finish ✓')
+    : (fa ? 'بعدی ›' : 'Next ›');
   if (s.level !== currentLevel) {
     // cross-level: fade, then start at the stop's viewpoint
     setLevel(s.level, { panelKey: s.info, cam: s });
@@ -251,6 +254,12 @@ function gotoStop(i) {
     flyTo(s.pos, s.target);
     showPanel(s.info);
   }
+}
+if (document.documentElement.lang === 'fa') {
+  tourBtn.textContent = '▶ تور راهنما';
+  tourPrev.textContent = '‹ قبلی';
+  tourNext.textContent = 'بعدی ›';
+  document.getElementById('tour-exit').setAttribute('aria-label', 'پایان تور');
 }
 tourBtn.addEventListener('click', startTour);
 tourNext.addEventListener('click', () => gotoStop(tourIdx + 1));
